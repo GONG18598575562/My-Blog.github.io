@@ -2,7 +2,7 @@
 title: AI视频制作实战：为什么生成视频之前，一定要先做好角色定妆照？
 date: 2026-12-05
 subcategory: 创新
-tags: [创新，思考]
+tags: [学习，创新]
 cover: /images/AI_Character_Design/picture.png
 ---
 
