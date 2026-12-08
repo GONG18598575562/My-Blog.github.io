@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/generate-rss.mjs",
+    "build": "node scripts/check-posts.mjs && vite build && node scripts/generate-rss.mjs",
+    "check:posts": "node scripts/check-posts.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -28,15 +28,16 @@ const modules = import.meta.glob('../../posts/*.md', {
 }) as Record<string, string>;
 
 // 极简 frontmatter 解析：匹配文件开头的 --- ... --- 块，剩余部分作为正文
-function parseFrontmatter(raw: string): { data: Record<string, unknown>; content: string } {
+function parseFrontmatter(raw: string): { data: Record<string, unknown>; content: string; error?: unknown } {
   const match = raw.match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  if (!match) return { data: {}, content: raw };
+  if (!match) return { data: {}, content: raw, error: new Error('未找到 --- 包裹的 frontmatter') };
   let data: Record<string, unknown> = {};
   try {
     const loaded = yaml.load(match[1]);
     if (loaded && typeof loaded === 'object') data = loaded as Record<string, unknown>;
   } catch (err) {
     console.error('[posts] frontmatter YAML 解析失败：', err);
+    return { data: {}, content: match[2], error: err };
   }
   return { data, content: match[2] };
 }
@@ -52,10 +53,11 @@ function formatDate(value: unknown): string {
 }
 
 function toArray(value: unknown): string[] {
-  if (Array.isArray(value)) return value.map((v) => String(v).trim());
+  if (Array.isArray(value)) return value.map((v) => String(v).trim()).filter(Boolean);
   if (value == null || value === '') return [];
+  // 同时兼容英文逗号、中文逗号、顿号和分号，避免 tags: [知识，学习] 被当成单个标签
   return String(value)
-    .split(',')
+    .split(/[,，、;；]/)
     .map((s) => s.trim())
     .filter(Boolean);
 }
@@ -96,19 +98,27 @@ function loadPosts(): Post[] {
     if (filename.startsWith('_')) continue;
 
     const slug = filename.replace(/\.md$/i, '');
-    const { data, content } = parseFrontmatter(raw);
+    const { data, content, error } = parseFrontmatter(raw);
+    if (error) {
+      // frontmatter 本身坏了（例如 [技术，方案 少写了右括号），整篇无法解析：
+      // 这里必须大声报错，而不是静默丢掉这篇文章
+      console.error(`[posts] ${filename} frontmatter 无法解析，已跳过。请检查 --- 区块内的 YAML 语法。`);
+      continue;
+    }
 
+    // 缺字段时给出兜底值并告警，避免文章「写完了却不在站点上出现」
     const missing: string[] = [];
     if (!data.title) missing.push('title');
     if (!data.date) missing.push('date');
     if (!data.category) missing.push('category');
     if (!data.tags) missing.push('tags');
     if (missing.length > 0) {
-      console.warn(`[posts] ${filename} 缺少必填字段 (${missing.join(', ')})，已跳过`);
-      continue;
+      console.warn(`[posts] ${filename} 缺少推荐字段 (${missing.join(', ')})，已使用兜底值`);
     }
 
+    const category = data.category ? String(data.category) : data.subcategory ? String(data.subcategory) : '未分类';
     const excerpt = data.excerpt ? String(data.excerpt) : deriveExcerpt(content);
+
     // 图片路径统一改写：/images/foo.jpg → {BASE_URL}images/foo.jpg
     const processedContent = rewriteAssetUrls(content);
     const rawCover = data.cover ? String(data.cover) : undefined;
@@ -118,9 +128,9 @@ function loadPosts(): Post[] {
 
     result.push({
       slug,
-      title: String(data.title),
-      date: formatDate(data.date),
-      category: String(data.category),
+      title: data.title ? String(data.title) : slug,
+      date: formatDate(data.date ?? ''),
+      category,
       subcategory: data.subcategory ? String(data.subcategory) : undefined,
       tags: toArray(data.tags),
       excerpt,
