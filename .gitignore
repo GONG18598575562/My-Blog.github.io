@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# WorkBuddy workspace data
+.workbuddy/
+
 # Build output
 dist/
 

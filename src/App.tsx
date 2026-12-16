@@ -10,6 +10,7 @@ import { CategoryPage } from './pages/CategoryPage';
 import { TagPage } from './pages/TagPage';
 import { ReadingHistoryPage } from './pages/ReadingHistoryPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { EditorPage } from './pages/EditorPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 function AppRoutes() {
@@ -23,6 +24,7 @@ function AppRoutes() {
       <Route path="/tags/:slug" element={<TagPage />} />
       <Route path="/reading-history" element={<ReadingHistoryPage />} />
       <Route path="/profile" element={<ProfilePage />} />
+      <Route path="/write" element={<EditorPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

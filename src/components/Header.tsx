@@ -144,6 +144,20 @@ export function Header() {
 
           {/* 功能区 */}
           <div className="flex items-center gap-2">
+            {/* 写文章 */}
+            <Link
+              to="/write"
+              title="写文章"
+              aria-label="写文章"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-sm font-medium text-white transition-all hover:opacity-90 active:scale-95 shadow-[0_0_14px_rgba(var(--primary-rgb),0.3)]"
+              style={{ background: 'linear-gradient(135deg, var(--primary-color), #8b5cf6)' }}
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d="M12 4v16m8-8H4" />
+              </svg>
+              <span className="hidden sm:inline">写文章</span>
+            </Link>
+
             {/* 搜索 */}
             <form onSubmit={handleSearch} className="hidden lg:block">
               <div className="relative">
@@ -211,6 +225,19 @@ export function Header() {
                   ))}
                 </div>
               </div>
+
+              <Link
+                to="/write"
+                className={`mx-4 flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium text-white transition-opacity ${
+                  isActive('/write') ? 'opacity-100' : 'opacity-90 hover:opacity-100'
+                }`}
+                style={{ background: 'linear-gradient(135deg, var(--primary-color), #8b5cf6)' }}
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.4} d="M12 4v16m8-8H4" />
+                </svg>
+                写文章
+              </Link>
 
               <Link
                 to="/profile"
