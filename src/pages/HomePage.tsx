@@ -7,6 +7,7 @@ import { SEO } from '../components/SEO';
 import { Avatar } from '../components/Avatar';
 import { TypingEffect } from '../components/TypingEffect';
 import { TerminalCard } from '../components/TerminalCard';
+import { PostCover } from '../components/PostCover';
 
 const HERO_PHRASES = [
   '分享技术见解',
@@ -237,22 +238,14 @@ export function HomePage() {
                     style={{ animationDelay: `${index * 60}ms` }}
                   >
                     <Link to={`/posts/${post.slug}`} className="block">
-                      {/* 封面图 */}
-                      {post.cover ? (
-                        <div className="aspect-[2/1] overflow-hidden rounded-t-xl">
-                          <img
-                            src={post.cover}
-                            alt={post.title}
-                            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500 ease-out"
-                          />
-                        </div>
-                      ) : (
-                        <div className="aspect-[2/1] overflow-hidden rounded-t-xl bg-gradient-to-br from-muted to-muted/50 flex items-center justify-center">
-                          <svg className="w-12 h-12 text-muted-foreground/20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                          </svg>
-                        </div>
-                      )}
+                      {/* 封面图（无封面时自动取正文首图或生成主题封面） */}
+                      <div className="aspect-[2/1] overflow-hidden rounded-t-xl">
+                        <PostCover
+                          post={post}
+                          variant="card"
+                          className="group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+                        />
+                      </div>
 
                       {/* 内容 */}
                       <div className="p-5 sm:p-6">
@@ -305,19 +298,13 @@ export function HomePage() {
                       to={`/posts/${post.slug}`}
                       className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 group transition-colors"
                     >
-                      {post.cover ? (
-                        <img
-                          src={post.cover}
-                          alt=""
-                          className="w-12 h-9 rounded-md object-cover flex-shrink-0"
+                      <div className="w-12 h-9 rounded-md overflow-hidden flex-shrink-0">
+                        <PostCover
+                          post={post}
+                          variant="thumb"
+                          className="group-hover:scale-[1.04] transition-transform duration-300 ease-out"
                         />
-                      ) : (
-                        <div className="w-12 h-9 rounded-md bg-muted flex items-center justify-center flex-shrink-0">
-                          <svg className="w-4 h-4 text-muted-foreground/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                          </svg>
-                        </div>
-                      )}
+                      </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="text-sm font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
                           {post.title}

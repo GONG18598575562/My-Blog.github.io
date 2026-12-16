@@ -1074,6 +1074,9 @@ export function EditorPage() {
                   spellCheck={false}
                   className={`${inputClass} font-mono text-xs`}
                 />
+                <p className="mt-1 text-[11px] text-muted-foreground/80 leading-relaxed">
+                  可留空：发布后自动使用正文第一张图片作为封面；正文也没图时会生成主题封面。
+                </p>
                 <input
                   ref={coverInputRef}
                   type="file"

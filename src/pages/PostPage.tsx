@@ -10,6 +10,7 @@ import { addToHistory } from '../utils/storage';
 import { NotFoundPage } from './NotFoundPage';
 import { SEO } from '../components/SEO';
 import { Avatar } from '../components/Avatar';
+import { PostCover } from '../components/PostCover';
 import 'highlight.js/styles/github-dark.css';
 
 export function PostPage() {
@@ -37,15 +38,10 @@ export function PostPage() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* 封面图 */}
-        {post.cover && (
-          <div className="mb-8 rounded-xl overflow-hidden border border-border/50">
-            <img
-              src={post.cover}
-              alt={post.title}
-              className="w-full aspect-[21/9] object-cover"
-            />
-          </div>
-        )}
+        {/* 封面图（无封面时自动取正文首图或生成主题封面） */}
+        <div className="mb-8 rounded-xl overflow-hidden border border-border/50">
+          <PostCover post={post} variant="hero" />
+        </div>
         {/* 面包屑 */}
         <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
           <Link to="/" className="hover:text-primary transition-colors">首页</Link>
