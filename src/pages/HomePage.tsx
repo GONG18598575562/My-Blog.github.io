@@ -230,7 +230,7 @@ export function HomePage() {
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 sm:gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
                 {sortedPosts.map((post, index) => (
                   <article
                     key={post.slug}
@@ -248,7 +248,7 @@ export function HomePage() {
                       </div>
 
                       {/* 内容 */}
-                      <div className="p-5 sm:p-6">
+                      <div className="p-4 xl:p-4 2xl:p-5">
                         <div className="flex items-center gap-2 mb-3">
                           <span className="text-xs font-medium text-primary">{post.category}</span>
                           <span className="text-muted-foreground/30">·</span>
