@@ -50,7 +50,7 @@ export function HomePage() {
           <div className="absolute -bottom-20 -left-20 w-[500px] h-[500px] bg-gradient-to-tr from-primary/[0.08] to-transparent rounded-full blur-3xl animate-pulse-glow" />
           <div className="absolute top-10 right-1/4 w-80 h-80 bg-gradient-to-bl from-violet-500/[0.05] to-transparent rounded-full blur-3xl" />
         </div>
-        <div className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
+        <div className="relative max-w-[2200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
           <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10 xl:gap-16">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-5 sm:gap-7">
@@ -117,7 +117,7 @@ export function HomePage() {
         </div>
       </div>
 
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative z-10">
+      <div className="max-w-[2200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative z-10">
 
         {/* 通知轮播 */}
         <div className="mb-6">
@@ -162,11 +162,11 @@ export function HomePage() {
           )}
         </div>
 
-        {/* 三栏布局 */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10">
+        {/* 三栏布局：宽屏下侧边栏保持窄列，中间卡片区吃掉剩余宽度 */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 2xl:flex">
 
           {/* 左侧边栏 - 分类 */}
-          <aside className="hidden lg:block lg:col-span-2">
+          <aside className="hidden lg:block lg:col-span-2 2xl:col-auto 2xl:w-[220px] 2xl:shrink-0">
             <div className="sticky top-20 space-y-6">
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -203,7 +203,7 @@ export function HomePage() {
           </aside>
 
           {/* 中间 - 文章列表 */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 2xl:col-auto 2xl:flex-1 2xl:min-w-0">
             {/* 筛选状态 */}
             {selectedCategory && (
               <div className="mb-4 flex items-center gap-2 animate-fade-in">
@@ -283,7 +283,7 @@ export function HomePage() {
           </div>
 
           {/* 右侧边栏 */}
-          <aside className="hidden lg:block lg:col-span-3">
+          <aside className="hidden lg:block lg:col-span-3 2xl:col-auto 2xl:w-[340px] 2xl:shrink-0">
             <div className="sticky top-20">
               {/* 最新文章 */}
               <div className="card-glass p-5">
